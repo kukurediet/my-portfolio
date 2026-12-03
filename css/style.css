@@ -63,7 +63,30 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 
 .logo { font-family: var(--serif); font-size: 1.6rem; font-weight: 600; }
 
-.nav-links { display: flex; gap: 2rem; }
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    list-style: none;
+}
+
+.theme-toggle {
+    background: transparent;
+    border: 1px solid var(--text-color);
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+}
+
+.theme-toggle:hover {
+    transform: scale(1.1);
+}
 
 .nav-links a {
   font-size: 0.95rem;
