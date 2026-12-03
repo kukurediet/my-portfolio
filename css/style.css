@@ -1,0 +1,275 @@
+/* ===== Variables ===== */
+:root {
+  --bg: #f4ece3;
+  --bg-soft: #ebe0d4;
+  --text: #2a2420;
+  --muted: #6f655d;
+  --accent: #b5573b;
+  --line: #d6c8ba;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --sans: "Inter", Arial, sans-serif;
+  --space: 6rem;
+}
+
+/* ===== Base ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+
+body {
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--text);
+  background: var(--bg);
+}
+
+img { display: block; max-width: 100%; height: auto; }
+ul { list-style: none; }
+a { color: inherit; text-decoration: none; }
+
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.1; }
+h2 { font-size: clamp(2.2rem, 5vw, 3.2rem); margin-bottom: 2.5rem; }
+h3 { font-size: 1.6rem; margin-bottom: 0.5rem; }
+p + p { margin-top: 1rem; }
+
+.container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
+
+.section { padding-top: var(--space); padding-bottom: 0; }
+
+.small-label { font-size: 0.85rem; color: var(--accent); letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+
+/* Visible keyboard focus everywhere */
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ===== Header ===== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 4.5rem;
+}
+
+.logo { font-family: var(--serif); font-size: 1.6rem; font-weight: 600; }
+
+.nav-links { display: flex; gap: 2rem; }
+
+.nav-links a {
+  font-size: 0.95rem;
+  color: var(--muted);
+  padding-bottom: 0.2rem;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.nav-links a:hover { color: var(--accent); border-color: var(--accent); }
+
+/* Hamburger button (hidden on desktop) */
+.menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+}
+
+.menu-btn span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  margin: 5px 0;
+  background: var(--text);
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+/* Hamburger turns into an X when the menu is open */
+.menu-btn.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-btn.open span:nth-child(2) { opacity: 0; }
+.menu-btn.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ===== Hero ===== */
+.hero {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: 3rem;
+  padding-top: 4rem;
+}
+
+.hero h1 { font-size: clamp(3.5rem, 9vw, 6.5rem); letter-spacing: -0.02em; }
+
+.title { font-family: var(--serif); font-style: italic; font-size: 1.8rem; color: var(--accent); margin: 0.5rem 0 1.5rem; }
+
+.lead { max-width: 30rem; color: var(--muted); }
+
+.buttons { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
+
+/* Profile image: arch shape with a soft circle behind */
+.hero-image { position: relative; max-width: 380px; width: 100%; justify-self: center; }
+
+.hero-image::before {
+  content: "";
+  position: absolute;
+  top: -1.5rem;
+  right: -1.5rem;
+  width: 70%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--bg-soft);
+}
+
+.hero-image img {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 190px 190px 0 0;
+}
+
+/* ===== Buttons ===== */
+.btn {
+  display: inline-block;
+  padding: 0.8rem 1.8rem;
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  border: 1px solid var(--accent);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-fill { background: var(--accent); color: #fff; }
+.btn-fill:hover { background: var(--text); border-color: var(--text); }
+.btn-line { color: var(--accent); }
+.btn-line:hover { background: var(--accent); color: #fff; }
+
+/* ===== Two column layout (About, Goals, Contact) ===== */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+
+#about p { max-width: 34rem; }
+
+.facts dt { font-size: 0.85rem; color: var(--accent); }
+.facts dd { font-family: var(--serif); font-size: 1.4rem; line-height: 1.3; padding-bottom: 1rem; margin-bottom: 1rem; border-bottom: 1px solid var(--line); }
+
+.goal { border-top: 1px solid var(--text); padding-top: 1.5rem; }
+.goal p { color: var(--muted); }
+
+/* ===== Skills ===== */
+.skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+
+.skill-group { border-top: 1px solid var(--text); padding-top: 1.2rem; }
+.skill-group li { padding: 0.35rem 0; color: var(--muted); border-bottom: 1px solid var(--line); }
+
+/* ===== Projects ===== */
+.project {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 3rem;
+  padding: 2.5rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.project:last-child { border-bottom: 1px solid var(--line); }
+
+.project img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border: 1px solid var(--line); }
+
+/* Every second project: image on the right */
+.project:nth-of-type(even) img { order: 2; }
+
+.project-info p { color: var(--muted); max-width: 30rem; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.2rem 0; }
+.tags li { font-size: 0.8rem; padding: 0.15rem 0.8rem; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); }
+
+.link { color: var(--accent); border-bottom: 1px solid var(--accent); padding-bottom: 0.1rem; transition: color 0.2s, border-color 0.2s; }
+.link:hover { color: var(--text); border-color: var(--text); }
+
+/* ===== Contact ===== */
+.contact-list { margin-top: 2rem; }
+.contact-list li { padding: 0.6rem 0; border-bottom: 1px solid var(--line); }
+.contact-list a { font-family: var(--serif); font-size: 1.4rem; transition: color 0.2s; }
+.contact-list a:hover { color: var(--accent); }
+
+.field { margin-bottom: 1.2rem; }
+
+label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 0.3rem; }
+
+input, textarea {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  font-family: var(--sans);
+  font-size: 1rem;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--line);
+  transition: border-color 0.2s;
+}
+
+input:focus, textarea:focus { border-color: var(--accent); }
+textarea { resize: vertical; }
+
+/* Validation states (classes are added by script.js) */
+input.invalid, textarea.invalid { border-color: #b3261e; }
+.error { display: block; min-height: 1.2rem; font-size: 0.85rem; color: #b3261e; }
+
+.form-status { margin-top: 1rem; color: var(--accent); }
+
+/* ===== Footer ===== */
+.site-footer { margin-top: var(--space); padding: 2rem 0; border-top: 1px solid var(--line); font-size: 0.9rem; color: var(--muted); }
+.footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+.site-footer a:hover { color: var(--accent); }
+
+/* ===== Tablet ===== */
+@media (max-width: 900px) {
+  :root { --space: 4.5rem; }
+  .skills-grid { grid-template-columns: repeat(2, 1fr); }
+  .hero, .two-col, .project { gap: 2rem; }
+}
+
+/* ===== Mobile ===== */
+@media (max-width: 700px) {
+  :root { --space: 3.5rem; }
+
+  .menu-btn { display: block; }
+
+  /* Dropdown menu: hidden until script.js adds the "open" class */
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    gap: 0;
+    position: absolute;
+    top: 4.5rem;
+    left: 0;
+    right: 0;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    padding: 0.5rem 1.5rem 1rem;
+  }
+
+  .nav-links.open { display: flex; }
+  .nav-links a { display: block; padding: 0.8rem 0; border-bottom: 1px solid var(--line); }
+
+  .hero, .two-col, .project { grid-template-columns: 1fr; }
+  .hero { padding-top: 2.5rem; }
+  .hero-image { order: -1; max-width: 280px; }
+  .project:nth-of-type(even) img { order: 0; }
+  .skills-grid { grid-template-columns: 1fr; }
+  .buttons .btn { flex: 1; text-align: center; }
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
