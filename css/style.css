@@ -138,27 +138,31 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .buttons { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
 
 /* Profile image: arch shape with a soft circle behind */
-.hero-image { position: relative; max-width: 380px; width: 100%; justify-self: center; }
+.hero-image {
+    position: relative;
+    max-width: 380px;
+    width: 100%;
+    justify-self: center;
+}
 
 .hero-image::before {
-  content: "";
-  position: absolute;
-  top: -1.5rem;
-  right: -1.5rem;
-  width: 70%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--bg-soft);
+    content: "";
+    position: absolute;
+    inset: 10% -8%;
+    background: #702c45;
+    filter: blur(65px);
+    opacity: 0.25;
+    z-index: 0;
 }
 
 .hero-image img {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  border-radius: 190px 190px 0 0;
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 190px 190px 0 0;
 }
-
 /* ===== Buttons ===== */
 .btn {
   display: inline-block;
