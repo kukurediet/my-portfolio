@@ -20,8 +20,12 @@ body {
   font-family: var(--sans);
   font-size: 1rem;
   line-height: 1.7;
-  color: var(--text);
-  background: var(--bg);
+  background: #0b0b16;
+    color: white;
+}
+body.light-theme {
+    background: white;
+    color: #171717;
 }
 
 img { display: block; max-width: 100%; height: auto; }
